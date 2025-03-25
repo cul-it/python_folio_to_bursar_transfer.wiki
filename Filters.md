@@ -1,10 +1,9 @@
-# Filters
 Filters are defined in the .env file are have been implemented to allow for end users to check multiple aspects of the data returned. The filters are ran in order and there are filters for both Charges and Refunds. The details of how these fitlers are implemented are described below.
 
 ## Filter example
 
 ```yaml
-CHARGE_FILTER_1 = {"name":"FineType", "error_message":"Wrong Fee Fine Type", "load":"FeeFineTypes.json", "flatten": true, "filter_field":"feeFineId",  "field_transform":"NONE", "filter_operator":"IN_FILE", "filter_value":""}
+CHARGE_FILTER_1 = {"name":"FineType", "error_message":"Wrong Fee Fine Type", "load":"FeeFineTypes", "flatten": true, "filter_field":"feeFineId",  "field_transform":"NONE", "filter_operator":"IN_FILE", "filter_value":""}
 ```
 
 A more readable version of this is:
@@ -13,7 +12,7 @@ A more readable version of this is:
 CHARGE_FILTER_1 = {
     "name": "FineType",
     "error_message": "Wrong Fee Fine Type",
-    "load": "FeeFineTypes.json",
+    "load": "FeeFineTypes",
     "flatten": true,
     "filter_field": "feeFineId",
     "field_transform":"NONE",
@@ -25,14 +24,13 @@ _NOTE: The second format should not be used in the .env as it will not be read c
 
 ## Naming conventions
 - The filter name should be \<\<PROCESS\>\>\_FILTER\_\<\<NUMBER\>\>
-    - \<\<NUMBER\>\> is a unique number for the filter is a unique identifier for the filter. The number should be consecutive and start at 1 and not contain any gaps.
     - \<\<PROCESS\>\> is either CHARGES or REFUNDS. This is used to determine which process the filter is used in.
+    - \<\<NUMBER\>\> is a unique identifier for the filter. The number should be consecutive and start at 1 and not contain any gaps.
 
 Filters are not required to be in order, but they will be ran in order. They are also required at all. If you wish to process the returned data without any filters, you can just admit filters from  the .env file.
 
 
 ## Fields
----
 
 ### name 
 - The name of the filter. This will be used in the count data returned by the backend system
@@ -137,7 +135,7 @@ _expanded for clarity_
  CHARGE_FILTER_1 = {
     "name":"FineType", 
     "error_message":"Wrong Fee Fine Type",
-    "load":"FeeFineTypes.json", 
+    "load":"FeeFineTypes", 
     "flatten": true, 
     "filter_field":"feeFineId",  
     "field_transform":"NONE", 
