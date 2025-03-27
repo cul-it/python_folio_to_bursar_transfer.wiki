@@ -1,32 +1,26 @@
-The export function allows you define what templates should be used , the data it should be processed against and where the resulting file should be saved/ sent. 
+The export function allows you define what templates should be used, the data it should be processed against and where the resulting file should be saved/ sent. 
+
+```yaml {.line-numbers}
+export:
+  - ...
+```
 
 ## Export field format
 
-```yaml
-EXPORT_1 = {"file_name":"charges_{date}.csv", "file_append_date":true, "date_format":"%Y%m%d", "template_name":"charges", "template_data":"CHARGE_DATA"}
+```yaml {.line-numbers}
+export:
+    - file_name: "charges_{date}.csv"
+        file_append_date: true
+        date_format: "%Y%m%d"
+        template_name: "charges"
+        template_data: "CHARGE_DATA"
 ```
-
-A more readable version of this is:
-
-```yaml
-EXPORT_1 = {
-    "file_name":"charges_{date}.csv", 
-    "file_append_date":true, 
-    "date_format":"%Y%m%d", 
-    "template_name":"charges", 
-    "template_data":"CHARGE_DATA"
-}
-```
-
 _NOTE: The second format should not be used in the .env as it will not be read correctly_
 
-_NOTE: At teh tiem of writting all fiels are save dto the local system. this will be changed to allow sending of files as well as saving to the local system_
+_NOTE: At the time of writing all files are saved to the local system. This will be changed to allow sending of files as well as saving to the local system_
 
-## Naming conventions
-- The merge action name should be Export_\_\<\<NUMBER\>\>
-    - \<\<NUMBER\>\> is a unique identifier for the export action. The number should be consecutive and start at 1 and not contain any gaps.
-
-Export actions are not required to be in order, but they will be ran in order. They are also required at all. If you wish to export any data, you can just admit merge from  the .env file.
+Exports are required to be in order, as they will be processed in the order listed.
+If you do not wish to use a export, you can just leave the `export` array empty.
 
 ## Fields
 
@@ -63,12 +57,11 @@ more information can be found in the [templates](Templates.md) documentation.
 ### Export all charge data to a CSV file
 
 ```yaml {.line-numbers}
-EXPORT_1 = {
-    "file_name":"charges_{date}.csv", 
-    "file_append_date":true, 
-    "date_format":"%Y%m%d", 
-    "template_name":"charges", 
-    "template_data":"CHARGE_DATA"
-}
+export:
+    -   file_name: "charges_{date}.csv"
+        file_append_date: true
+        date_format: "%Y%m%d"
+        template_name: "charges"
+        template_data: "CHARGE_DATA"
 ```
 This will result in a file being saved as `charges_20220222.csv` with the data being processed by the `charges` template and only the charge data being processed.

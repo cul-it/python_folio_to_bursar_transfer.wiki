@@ -1,37 +1,43 @@
 The merge option allows you to combine multiple fields into a single field. This can be useful when you need to combine data from multiple sources into a single field or if you want to merger data from a value in a external json file.
 
+```yaml .{line-numbers}
+mergers:
+  charge_mergers:
+    - ...
+  credit_mergers:
+    - ...
+```
+
 ## Merge Fields format
 
 ```yaml
-CHARGE_MERGE_1 = {"merge_type":"FIELD", "load":false, "filter_field":false, "new_field":"fee_owner_id", "field_1":"ownerId", "field_2":"feeFineId", "field_deliminator":"|", "field_transform":"NONE"}
+mergers:
+  charge_mergers:
+    -  merge_type: "FIELD"
+       load: false
+       filter_field: false
+       new_field: "fee_owner_id"
+       field_1: "ownerId"
+       field_2: "feeFineId"
+       field_deliminator: "|"
+       field_transform: "NONE"
+  credit_mergers:
+    -  merge_type: "FIELD"
+       load: false
+       filter_field: false
+       new_field: "fee_owner_id"
+       field_1: "ownerId"
+       field_2: "feeFineId"
+       field_deliminator: "|"
+       field_transform: "NONE"
 ```
 
-A more readable version of this is:
 
-```yaml
-CHARGE_MERGE_1 = {
-    "merge_type": "FIELD",
-    "load": false,
-    "filter_field": false,
-    "new_field": "fee_owner_id",
-    "field_1": "ownerId",
-    "field_2": "feeFineId",
-    "field_deliminator": "|",
-    "field_transform": "NONE"
-}
-```
-
-_NOTE: The second format should not be used in the .env as it will not be read correctly_
-
-## Naming conventions
-- The merge action name should be \<\<PROCESS\>\>\_MERGE_\_\<\<NUMBER\>\>
-    - \<\<PROCESS\>\> is either CHARGES or REFUNDS. This is used to determine which process the merge action is performed.
-    - \<\<NUMBER\>\> is a unique identifier for the merge action. The number should be consecutive and start at 1 and not contain any gaps.
-
-Merge actions are not required to be in order, but they will be ran in order. They are also required at all. If you wish to process the returned data without any merge actions, you can just admit merge from  the .env file.
-
+Mergers are required to be in order, as they will be processed in the order listed.
+If you do not wish to use a merger, you can just leave the `mergers` array empty.
 
 ## Fields
+
 ### merge_type 
 - (**options**) `FIELD` or `FILE`
     - FIELD - this will combine two fields values into a single field separated by the given deliminator. 
@@ -71,17 +77,17 @@ Merge actions are not required to be in order, but they will be ran in order. Th
 
 In this example we will combine two UUIDs into a single field separated by a pipe `|`. This will allow us to later match the combined ids to a an external file and pull in a new value.
 
-```yaml
-CHARGE_MERGE_1 = {
-    "merge_type": "FIELD",
-    "load": false,
-    "filter_field": false,
-    "new_field": "fee_owner_id",
-    "field_1": "ownerId",
-    "field_2": "feeFineId",
-    "field_deliminator": "|",
-    "field_transform": "NONE"
-}
+```yaml {.line-numbers}
+mergers:
+    charge_mergers:
+        -   merge_type: "FIELD"
+            load: false
+            filter_field: false
+            new_field: "fee_owner_id"
+            field_1: "ownerId"
+            field_2: "feeFineId"
+            field_deliminator: "|"
+            field_transform: "NONE"
 ``` 
 This will create a new field `fee_owner_id` and insert `<<UUID1>>|<<UUID2>>` where UUID1 is the value of `ownerId` and UUID2 is the value of `feeFineId`.
 
@@ -89,14 +95,14 @@ This will create a new field `fee_owner_id` and insert `<<UUID1>>|<<UUID2>>` whe
 
 Building upon the first example we will pull in a value from a JSON file based on the combined UUIDs. 
 
-```yaml
-CHARGE_MERGE_2 = {
-    "merge_type": "FILE",
-    "load": "owners",
-    "filter_field": "fee_owner_id",
-    "new_field": "fee_owner_name",
-    "field_transform": "NONE"
-}
+```yaml {.line-numbers}
+mergers:
+    charge_mergers:
+        -   merge_type: "FILE"
+            load: "owners"
+            filter_field: "fee_owner_id"
+            new_field: "fee_owner_name"
+            field_transform: "NONE"
 ``` 
 
 **_owners.json_**

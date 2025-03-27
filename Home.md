@@ -5,15 +5,25 @@ Welcome to the python_folio_to_bursar_transfer wiki!
 - [[FOLIO]] This document covers basic information for FOLIO that is required to be be in place prior to running these scripts.
 - [[Data Processing]] Cover the order in wch the data is processed as the backend. This is helpful to better understand ho the merge, reformat and filter functions interact.
 
-## .env Action Fields
+# .env Fields
 - [[General Settings]]
-- [[Filters]]
-- [[Reformatting]]
-- [[Merging Data]]
-- [[Exporting]]
 
-## Data Samples
+# Config Files
+The `jobs.yaml` is **required** to be in the config directory and is the main file that is used to control the system. This files is used to schedule what jobs will be ran by the system.
+- [[Jobs]]
+
+Config files are called by the jobs.yaml file based on the job settings. Each config file can be configured as follows:
+- [[Config Files]]
+    - [[Filters]]
+    - [[Reformatting]]
+    - [[Merging Data]]
+    - [[Exporting]]
+
+# Data Samples
 - [[Data Sample]]
+
+# Utilities Application
+[[Utilities]]
 
 # Know issues:
 [[Know Limitations]]

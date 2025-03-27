@@ -12,5 +12,5 @@ This document is designed to give you the user a better understanding of how the
     - Run Reformatters
     - Run Merges
     - Run Filters
-3) Move Fines to Transfer Account
+3) Run the processing actions
 4) Template Engine

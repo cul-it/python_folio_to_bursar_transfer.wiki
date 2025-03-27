@@ -1,33 +1,45 @@
-Filters are defined in the .env file are have been implemented to allow for end users to check multiple aspects of the data returned. The filters are ran in order and there are filters for both Charges and Refunds. The details of how these fitlers are implemented are described below.
+Filters are defined in YAMl files located in the `config` directory and have been implemented to allow for end users to check multiple aspects of the data returned. The filters are ran in order and there are filters for both Charges and Refunds. The details of how these filters are implemented are described below.
+
+```yaml .{line-numbers}
+filters:
+  charge_filters:
+    - ...
+  credit_filters:
+    - ...
+  process_filter:
+    - ...
+```
 
 ## Filter example
 
-```yaml
-CHARGE_FILTER_1 = {"name":"FineType", "error_message":"Wrong Fee Fine Type", "load":"FeeFineTypes", "flatten": true, "filter_field":"feeFineId",  "field_transform":"NONE", "filter_operator":"IN_FILE", "filter_value":""}
-```
-
-A more readable version of this is:
-
 ```yaml {.line-numbers}
-CHARGE_FILTER_1 = {
-    "name": "FineType",
-    "error_message": "Wrong Fee Fine Type",
-    "load": "FeeFineTypes",
-    "flatten": true,
-    "filter_field": "feeFineId",
-    "field_transform":"NONE",
-    "filter_operator": "IN_FILE",
-    "filter_value": ""
-}
+filters:
+  charge_filters:
+    - name: "FineType"
+      error_message: "Wrong Fee Fine Type"
+      load: "FeeFineTypes"
+      flatten: true
+      filter_field: "feeFineId"
+      field_transform: "NONE"
+      filter_operator: "IN_FILE"
+      filter_value: ""
+      log_error: false
+
+  credit_filters:
+    - name: "PaymentType"
+      error_message: "Wrong Transfer Account"
+      load: false
+      flatten: false
+      filter_field: "transferAccount"
+      field_transform: "NONE"
+      filter_operator: "EQUALS"
+      filter_value: "ENV|TRANS_ACCOUNT_NAME"
+      log_error: false
+  process_filter:
 ```
-_NOTE: The second format should not be used in the .env as it will not be read correctly_
 
-## Naming conventions
-- The filter name should be \<\<PROCESS\>\>\_FILTER\_\<\<NUMBER\>\>
-    - \<\<PROCESS\>\> is either CHARGES or REFUNDS. This is used to determine which process the filter is used in.
-    - \<\<NUMBER\>\> is a unique identifier for the filter. The number should be consecutive and start at 1 and not contain any gaps.
-
-Filters are not required to be in order, but they will be ran in order. They are also required at all. If you wish to process the returned data without any filters, you can just admit filters from  the .env file.
+Filters are required to be in order, as they will be processed in the order listed.
+If you do not wish to use a filter, you can just leave the `filters` array empty.
 
 
 ## Fields
@@ -89,12 +101,12 @@ Would result in a filter array of
 - The field in the charges record that should be compared to by the filter.
 
 ### field_transform
-- (**options**) `NONE` | `COUNT`
+- (**options**) `NONE` or `COUNT`
     - NONE - No transformation is applied to the field
     - COUNT - The number of characters in the field is counted. This is useful for checking the length of a field.
 
 ### filter_operator 
-- (**options**) EQUALS | NOT_EQUAL | ONE_OF | NULL_OR_ONE_OF | LONGER_THAN | SHORTER_THAN | IN_FILE
+- (**options**) `EQUALS`, `NOT_EQUAL`, `ONE_OF`, `NULL_OR_ONE_OF`, `LONGER_THAN`, `SHORTER_THAN` or `IN_FILE`
     - EQUALS - The `filter_field` must be equal to the `filter_value`
     - NOT_EQUAL - The `filter_field` must not be equal to the `filter_value`
     - ONE_OF - The `filter_field` must be one of the values in the `filter_value`
@@ -106,6 +118,11 @@ Would result in a filter array of
 ### filter_value 
 - The value to compare to the field. 
 - To use a environmental variable you can use the following format: `ENV|<<ENVIRONMENTAL_VARIABLE_NAME>>` for example `ENV|TRANS_ACCOUNT_NAME`. This will try to match the value in the `TRANS_ACCOUNT_NAME` environmental variable to the field value.
+
+### log_error
+- (**options**) `true` or `false`
+    - `true` - Any records that fo match the filter will be included in the `error_data` section of the formatted data.
+    - `false` - Any records that fo match the filter will be not included in the `error_data` section of the formatted data.
 
 ## Practical examples
 
@@ -132,15 +149,17 @@ In this example we are loading the FeeFineTypes.json file and flattening it. We 
 _expanded for clarity_
 
  ```yaml {.line-numbers}
- CHARGE_FILTER_1 = {
-    "name":"FineType", 
-    "error_message":"Wrong Fee Fine Type",
-    "load":"FeeFineTypes", 
-    "flatten": true, 
-    "filter_field":"feeFineId",  
-    "field_transform":"NONE", 
-    "filter_operator":"IN_FILE", 
-    "filter_value":""}
+ filters:
+    charge_filters:
+        - name: "FineType"
+            error_message: "Wrong Fee Fine Type"
+            load: "FeeFineTypes"
+            flatten: true
+            filter_field: "feeFineId"
+            field_transform: "NONE"
+            filter_operator: "IN_FILE"
+            filter_value: ""
+            log_error: true
  ```
 
 
@@ -151,15 +170,17 @@ When it comes to custom user fields a value is not entered until the user record
 Since ww are not loading a file, the `load` field is set to `false` and the `flatten` field is also set to `false`.
 
 ```yaml {.line-numbers}
-CHARGE_FILTER_1 = {
-    "name":"BursarActive", 
-    "error_message":"Exports suspended for user", 
-    "load":false, 
-    "flatten": false, 
-    "filter_field":"patron.customFields.bursar", 
-    "field_transform":"NONE", 
-    "filter_operator":"NULL_OR_ONE_OF", 
-    "filter_value":"['opt_0']"}
+filters:
+    charge_filters:
+        -   name: "BursarActive"
+            error_message: "Exports suspended for user"
+            load: false
+            flatten: false
+            filter_field: "patron.customFields.bursar"
+            field_transform: "NONE"
+            filter_operator: "NULL_OR_ONE_OF"
+            filter_value: "['opt_0']"
+            log_error: true
 ```
 
 ### Check the length of a field
@@ -169,14 +190,15 @@ The `field_transform` is set to `COUNT` to count the number of characters in the
 the `filter_operator` is set to `SHORTER_THAN` to check that the field is shorter than the `filter_value` of `10` to ensure or value meets what we expect.
 
 ```yaml {.line-numbers}
-CHARGE_FILTER_2 = {
-    "name":"BadExternalID", 
-    "error_message":"The external ID is not valid", 
-    "load":false, 
-    "flatten": false, 
-    "filter_field":"patron.externalSystemId", 
-    "field_transform":"COUNT", 
-    "filter_operator":"SHORTER_THAN", 
-    "filter_value":10
-    }
+filters:
+    charge_filters:
+        -   name: "BadExternalID"
+            error_message: "The external ID is not valid"
+            load: false
+            flatten: false
+            filter_field: "patron.externalSystemId"
+            field_transform: "COUNT"
+            filter_operator: "SHORTER_THAN"
+            filter_value: 10
+            log_error: true
 ```
