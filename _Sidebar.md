@@ -1,13 +1,17 @@
  - # [Home](Home.md)
  - # Configuration 
     - ## [Folio Configuration](Folio%20Configuration.md)
-    - ## [.env](.env.md)
+    - ## .env File
+        - ### [General Settings](General%20Settings.md)
 - # Configuration  Files
-    - [Config Files](Config%20Files.md)
-    - [Filters](Filters.md)
-    - [Reformatting](Reformatting.md)
-    - [Merging Data](Merging%20Data.md)
-    - [Exporting](Exporting.md)
-- [Data Samples](Data%20Samples.md)
-- [Utilities Application](Utilities.md)
-- [Know Limitations](Know%20Limitations.md)
+    - ## [Config Files](Config%20Files.md)
+        - ### [Filters](Filters.md)
+        - ### [Reformatting](Reformatting.md)
+        - ### [Merging Data](Merging%20Data.md)
+        - ### [Exporting](Exporting.md)
+- # [Templates](Templates.md)
+- # [Utilities Application](Utilities.md)
+- # [Data Samples](Data%20Samples.md)
+- # System information
+    - ## [Data Processing](Data%20Processing.md)
+- # [Know Limitations](Know%20Limitations.md)
