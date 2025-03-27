@@ -11,6 +11,10 @@ mergers:
 ## Merge Fields format
 
 ```yaml
+vars:
+  run_env: "TEST"
+  trans_active: true
+
 mergers:
   charge_mergers:
     -  merge_type: "FIELD"
@@ -35,6 +39,9 @@ mergers:
 
 Mergers are required to be in order, as they will be processed in the order listed.
 If you do not wish to use a merger, you can just leave the `mergers` array empty.
+
+## vars Fields
+The `vars` section allows you to set variables that can be used in the `jobs` section. This allows you to set a variable once and use it in multiple jobs.
 
 ## Fields
 

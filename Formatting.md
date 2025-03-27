@@ -11,6 +11,10 @@ formatters:
 ## Reformatter format
 
 ```yaml {.line-numbers}
+vars:
+  run_env: "TEST"
+  trans_active: true
+
 formatters:
   charge_formatters:
     -   filter_field: patron.externalSystemId
@@ -27,6 +31,9 @@ formatters:
 ```
 Reformatters are required to be in order, as they will be processed in the order listed.
 If you do not wish to use a reformatter, you can just leave the `formatters` array empty.
+
+## vars Fields
+The `vars` section allows you to set variables that can be used in the `jobs` section. This allows you to set a variable once and use it in multiple jobs.
 
 ## Fields
 

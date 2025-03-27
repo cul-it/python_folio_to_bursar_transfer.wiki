@@ -13,6 +13,10 @@ filters:
 ## Filter example
 
 ```yaml {.line-numbers}
+vars:
+  run_env: "TEST"
+  trans_active: true
+
 filters:
   charge_filters:
     - name: "FineType"
@@ -40,6 +44,9 @@ filters:
 
 Filters are required to be in order, as they will be processed in the order listed.
 If you do not wish to use a filter, you can just leave the `filters` array empty.
+
+## vars Fields
+The `vars` section allows you to set variables that can be used in the `jobs` section. This allows you to set a variable once and use it in multiple jobs.
 
 
 ## Fields

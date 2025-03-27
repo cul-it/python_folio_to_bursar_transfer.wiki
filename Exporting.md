@@ -8,6 +8,10 @@ export:
 ## Export field format
 
 ```yaml {.line-numbers}
+vars:
+  run_env: "TEST"
+  trans_active: true
+
 export:
     - file_name: "charges_{date}.csv"
         file_append_date: true
@@ -21,6 +25,9 @@ _NOTE: At the time of writing all files are saved to the local system. This will
 
 Exports are required to be in order, as they will be processed in the order listed.
 If you do not wish to use a export, you can just leave the `export` array empty.
+
+## vars Fields
+The `vars` section allows you to set variables that can be used in the `jobs` section. This allows you to set a variable once and use it in multiple jobs.
 
 ## Fields
 

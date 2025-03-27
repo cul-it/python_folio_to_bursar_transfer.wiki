@@ -17,10 +17,21 @@ Related documents:
 
 The basic file structure is as follows:
 ```YAML {.line-numbers}
+# (optional)
+vars:
+  run_env: "TEST"
+  trans_active: true
+
+# (optional)
+#includes:
+#    - "filters.yaml"
+#    - "exports.yaml"
+
 max_fines_to_be_pulled: 100000
 charge_days_outstanding: 30
 charges_max_age: 365
 credit_days_outstanding: 1
+
 
 filters:
   charge_filters:
@@ -36,10 +47,10 @@ mergers:
   credit_mergers:
     - ...
 
-reformaters:
-  charge_reformaters:
+formatters:
+  charge_formatters:
     - ...
-  credit_reformaters:
+  credit_formatters:
     - ...
 
 processors: 
@@ -48,6 +59,24 @@ processors:
 export:
   - ...
 ```
+
+## vars Fields
+
+```YAML {.line-numbers}
+vars:
+  max_fines: 1000000
+  days_old: 30
+
+max_fines_to_be_pulled: ${max_fines}
+charge_days_outstanding: ${days_old}
+charges_max_age: 365
+credit_days_outstanding: 1
+```
+
+The `vars` section allows you to set variables that can be used in the `jobs` section. This allows you to set a variable once and use it in multiple jobs.
+Any variables defined in the config file can be used in any of the included files.
+Variables are accessed by using the `${ variable_name }` syntax.
+
 
 ## Includes
 

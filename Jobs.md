@@ -5,20 +5,32 @@ The `jobs.yaml` is **required** to be in the config directory and is the main fi
 **_Sample data can be found at config/sample.jobs.yaml_**
 
 ```YAML {.line-numbers}
-name: "Transfer"
-run_env: "TEST"
-trans_active: true
-run_days: 
-    - 2
-    - 3
-    - 4
-    - 5
-job_config: "transfer.yaml"
+vars:
+  run_env: "TEST"
+  trans_active: true
+
+jobs:
+    -   name: "Transfer"
+        run_env: "${run_env}"
+        trans_active: ${trans_active}
+        job_config: "transfer.yaml"
+        run_days: 
+            - 2
+            - 3
+            - 4
+            - 5
+        run_on_month: "EVERY"
+        run_on_day:
+            - 1
+            - 15
+            - 30
 ```
 
 
+## vars Fields
+The `vars` section allows you to set variables that can be used in the `jobs` section. This allows you to set a variable once and use it in multiple jobs.
 
-## Fields
+## Jobs Fields
 
 ### name
 - The name of the processor. This will be used in the count data returned by the backend system.
@@ -42,7 +54,15 @@ Suggested values:
 _`false` is used for testing if processing functions without changing data._
 **_WARNING_** If set to `false` the system will not process any data no matter the setting in [[Processing]].
 
+### job_config
+- The name of the file that contains the job configuration. This file should be in the same directory as the `jobs.yaml` file.
+
+## Run days
+These three settings can be used to determine when the job will run. all three settings are required and can be used in a few different combinations to determine to achieve the desired outcome.
+
 ### run_days
+The day of the week that this should be ran. This can be used independently or with the `run_on_month` setting.
+
 - Weekday as a decimal number, where 0 is Sunday and 6 is Saturday. 
 
 | Decimal | Weekday |
@@ -54,3 +74,25 @@ _`false` is used for testing if processing functions without changing data._
 | 4        | Thursday |
 | 5        | Friday   |
 | 6        | Saturday |
+
+### run_on_month
+The month that the job will run on. This is a list of months that the job will run on or `EVEN` or `ODD` months. This can be combined with either `run_days` or `run_on_day` to determine when the job will run.
+
+- The month that the job will run on. This is a list of months that the job will run on. 
+    - `EVERY` - The job will run every month.
+    - `ODD` - The job will run on odd months.
+    - `EVEN` - The job will run on even months.
+    - `1-12` - The job will run on the month specified.
+
+### run_on_day
+This is what day the job should be ran. This can be used independently or with the `run_on_month` setting. It should not be used with the `run_days` setting.
+
+- The day of the month that the job will run on. This is a list of days that the job will run on. 
+    - `1-31` - The job will run on the day specified.
+    - `EVERY` - The job will run every day.
+    - `ODD` - The job will run on odd days.
+    - `EVEN` - The job will run on even days.
+    - `LAST` - The job will run on the last day of the month.
+    - `FIRST` - The job will run on the first day of the month.
+    - `WEEKDAY` - The job will run on weekdays.
+    - `WEEKEND` - The job will run on weekends.
