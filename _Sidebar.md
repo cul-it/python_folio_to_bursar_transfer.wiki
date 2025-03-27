@@ -1,4 +1,4 @@
- - # [Home](wiki/Home.md)
+ - # [Home](/Home.md)
  - # Configuration 
     - ## [Folio Configuration](wiki/Folio-Configuration.md)
     - ## .env File
