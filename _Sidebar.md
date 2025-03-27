@@ -1,8 +1,8 @@
- - [Home](Home.md)
- - Configuration 
-    - [Folio Configuration](Folio%20Configuration.md)
-    - [.env](.env.md)
-- Configuration  Files
+ - # [Home](Home.md)
+ - # Configuration 
+    - ## [Folio Configuration](Folio%20Configuration.md)
+    - ## [.env](.env.md)
+- # Configuration  Files
     - [Config Files](Config%20Files.md)
     - [Filters](Filters.md)
     - [Reformatting](Reformatting.md)
