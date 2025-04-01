@@ -85,5 +85,6 @@ This can be a User account or soem other test as it is not validated against the
 - (**options**) `true` or `false`
     - `true` if selected this means that the fee/fine will be processed by the system.
     - `false` if selected this means that the fee/fine will not be processed by the system but a pre-flit will be returned as well as the url and body that would have been sent.
+- default is `true`
 
 _`false` is used for testing if processing functions without changing data._
