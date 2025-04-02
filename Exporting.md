@@ -55,17 +55,21 @@ The `vars` section allows you to set variables that can be used in the `jobs` se
 ### export_type
 - **(options)** `S3`, `FTP` or `LOCAL`
     - The type of export that should be used. This will determine where the file is saved.
-    - `S3` will save the file to an S3 bucket.
+    - `S3` will save the file to an S3 bucket. 
+        - The `_SECURE` flag on the AWS environment variable will determine if the connection is secure or not.
+            - `false` is used when this code **is** being ran as a lambda and **does** have direct access to the S3 bucket.
+            - `true` is used when this code **is not** being ran as a lambda and **does not** have direct access to the S3 bucket.
     - `FTP` will save the file to an FTP server.
     - `LOCAL` will save the file to the local system.
-    - `EMAIL` will send an email with the option to add attachments.
-- `S3` and `FTP` will require the `env_key` field to be set to the environment variable that contains the connection string for the export type.
+    - `EMAIL` will send an email with the option to add attachments using SMTP or MS office.
+
+_ All types except for `LOCAL` will require the `env_key` field to be set to the environment variable that contains the connection string for the export type._
 
 ### export_to
 - The location that the file should be saved to. This will depend on the `export_type` that is used.
     - `S3` - Not used
     - `FTP` - Not used
-    - `LOCAL` - The local directory that the file should be saved to.
+    - `LOCAL` - The local directory that the file should be saved to. This is relative to the server base directory.
     - `EMAIL` - The email address that the email should be sent to. This will be used as the `to` field in the email.
 
 ### env_key

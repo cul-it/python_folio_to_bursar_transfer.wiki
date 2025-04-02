@@ -82,6 +82,13 @@ These are the general settings for each connection type. documentation on how th
 
 ### AWS S3 Bucket
 
+#### \<\<RUN_ENV\>\>_SECURE
+- (**options**) `true` or `false`
+    - `true` will use the secure connection to the S3 bucket.
+    - `false` will not use the secure connection to the S3 bucket.
+
+_If this is set to true then `_ACCESS_KEY_ID` and `_SECRET_ACCESS_KEY` will be used to authenticate against the S3 bucket._
+
 #### \<\<RUN_ENV\>\>_ACCESS_KEY_ID
 The access key ID used to authenticate against the AWS system for the environment specified in the `RUN_ENV` variable.
 
@@ -151,9 +158,16 @@ This currently includes support for:
 - Sharepoint (feature not yet implemented)
 - Teams (feature not yet implemented)
 
+#### \<\<RUN_ENV\>\>_EMAIL_TYPE
+- Must be set to `MICROSOFT`. This will tell the export system which email processor to use.
+
 #### \<\<RUN_ENV\>\>_AUTH_LOCATION
 - (**options**) `LOCAL` or \<\<RUN_ENV\>\>
     - `LOCAL` will use the local file system to find the certificate.
+    - `S3` will use a S3 bucket to find the certificate. 
+        - The `_SECURE` flag on the AWS environment variable will determine if the connection is secure or not.
+            - `false` is used when this code **is** being ran as a lambda and **does** have direct access to the S3 bucket.
+            - `true` is used when this code **is not** being ran as a lambda and **does not** have direct access to the S3 bucket.
     - \<\<RUN_ENV\>\> will use the connection string for that environment to find the certificate. Fro example 'AWS_1' will use the AWS_1 connection string to connect to that S3 bucket.
 
 #### \<\<RUN_ENV\>\>_AUTH_PATH
@@ -174,6 +188,9 @@ __Feature not yet implemented__
 See: [Microsoft 360](#Office360) for more information on how to set up the connection.
 
 ### Email - Smtp Connections
+
+#### \<\<RUN_ENV\>\>_EMAIL_TYPE
+- Must be set to `SMTP`. This will tell the export system which email processor to use.
 
 #### \<\<RUN_ENV\>\>_HOST
 - The host that you are connecting to in the SMTP system. This can be an ip address or a domain name.

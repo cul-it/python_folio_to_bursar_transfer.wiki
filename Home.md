@@ -19,6 +19,9 @@ Config files are called by the jobs.yaml file based on the job settings. Each co
     - [[Merging Data]]
     - [[Exporting]]
 
+# Deploying
+- [[Deploying]] This section covers how to deploy the code to a server and run it as a cron job.
+
 # Data Samples
 - [[Data Sample]]
 

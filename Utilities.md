@@ -50,7 +50,7 @@ _Form the 0s63 documentation:_ https://o365.github.io/python-o365/latest/getting
 # JSON File Generation
 
 The script will prompt you for the following information:
-- **Client ID**: The client ID of the application you created in the Microsoft Entra Admin Center.
+- **Client ID**: The client ID of the application you created in the Microsoft Extra Admin Center.
 - **Certificate Value**: The value of the Certificate you created.
 - **Token Location**: The location where the token file should be saved. This should be a path to a directory on your local system.
 
