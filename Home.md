@@ -20,7 +20,7 @@ Config files are called by the jobs.yaml file based on the job settings. Each co
     - [[Exporting]]
 
 # Deploying
-- [[Deploying]] This section covers how to deploy the code to a server and run it as a cron job.
+- [[Deploying Docker]] This section covers how to deploy the code to a server and run it as a cron job.
 
 # Data Samples
 - [[Data Sample]]
@@ -71,3 +71,8 @@ autopep8 --in-place --aggressive --aggressive --recursive src/
 ```bash
 pytest
 ```
+
+## Data Validation
+[pydantic](https://pydantic-docs.helpmanual.io/) is a tool to help with data validation. It can be used to validate the data and check for errors. This can be run using the following command:
+
+```bash
