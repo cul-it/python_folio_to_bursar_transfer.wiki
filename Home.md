@@ -26,14 +26,48 @@ Config files are called by the jobs.yaml file based on the job settings. Each co
 - [[Data Sample]]
 
 # Utilities
+
+## Utility Apps
+There has been a number of small utility apps written to help with config testing, setup and pre data processing. More information can be found here:
 - [[Utilities]]
+
+## Logging
+Logging has been added to the system to help with debugging and tracking the progress of the system. information on how to use the logging system can be found here:
 - [[Logging]]
-- [[Testing]]
+
+
+# Integrations
+
+## Slack
+The system can be integrated with Slack to send messages or attachments to a channel.
+- [[Slack Integration]]
+
+## S3
+The system can be integrated with S3 to upload files to a bucket. This can be used with the script running as a Lamdba function or as a standalone system, either local or in a docker container.
+- [[Get a S3 Token]]
+
 
 # Know issues:
 [[Know Limitations]]
 
-# Integrations
-- [[Slack Integration]]
-- [[Get a S3 Token]]
+# Development
 
+## linting
+[pylint](https://pypi.org/project/pylint/) is a tool to help with linting. It can be used to check the code for errors and style issues. This can be run using the following command:
+
+```bash
+pylint src/
+```
+
+[autopep8](https://pypi.org/project/autopep8/) is a tool to help with formatting. It can be used to format the code to conform to PEP 8 style guide. This can be run using the following command:
+
+```bash
+autopep8 --in-place --aggressive --aggressive --recursive src/
+```
+
+## Testing
+[pytest](https://pypi.org/project/pytest/) is a tool to help with testing. It can be used to run the tests and check the code for errors. This can be run using the following command:
+
+```bash
+pytest
+```
