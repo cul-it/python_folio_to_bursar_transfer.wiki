@@ -25,8 +25,10 @@ Config files are called by the jobs.yaml file based on the job settings. Each co
 # Data Samples
 - [[Data Sample]]
 
-# Utilities Application
-[[Utilities]]
+# Utilities
+- [[Utilities]]
+- [[Logging]]
+- [[Testing]]
 
 # Know issues:
 [[Know Limitations]]
@@ -34,3 +36,4 @@ Config files are called by the jobs.yaml file based on the job settings. Each co
 # Integrations
 - [[Slack Integration]]
 - [[Get a S3 Token]]
+
