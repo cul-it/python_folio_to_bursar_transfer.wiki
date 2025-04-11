@@ -18,6 +18,7 @@ Config files are called by the jobs.yaml file based on the job settings. Each co
     - [[Reformatting]]
     - [[Merging Data]]
     - [[Exporting]]
+    - [[Connecters]]
 
 # Deploying
 - [[Deploying Docker]] This section covers how to deploy the code to a server and run it as a cron job.
@@ -51,6 +52,26 @@ The system can be integrated with S3 to upload files to a bucket. This can be us
 [[Know Limitations]]
 
 # Development
+
+## dev.py
+
+A mirror of main.py has been provided to help with development. This script will allow you to set logging options as well logging types. Script options are:
+
+- `-h` or `--help` - show help message and exit
+- `-l` or `--log-level` - set the logging level. Options include:
+    - `DEBUG` (default) - show all messages
+    - `INFO` - show info messages and above
+    - `WARNING` - show warning messages and above
+    - `ERROR` - show error messages and above
+    - `CRITICAL` - show critical messages and above
+- `-t` or `--log-type` - set the logging type. Options include:
+    - `console` (default) - log to console - can be used with `logdy` to view logs in a more readable format, or anouther log viewer.
+    - `file` - log to thr file `debug.log`.
+
+Example:
+```bash
+ python dev.py -l DEBUG -t console
+```
 
 ## linting
 [pylint](https://pypi.org/project/pylint/) is a tool to help with linting. It can be used to check the code for errors and style issues. This can be run using the following command:
