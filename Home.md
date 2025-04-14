@@ -2,40 +2,79 @@ Welcome to the python_folio_to_bursar_transfer wiki!
 
 # Introduction
 
-- [[FOLIO]] This document covers basic information for FOLIO that is required to be be in place prior to running these scripts.
-- [[Data Processing]] Cover the order in wch the data is processed as the backend. This is helpful to better understand ho the merge, reformat and filter functions interact.
 
-# .env Fields
-- [[General Settings]]
+
+# Data Processing Order
+All processing jobs are defined in the [[Configuration Jobs]] file(s), and can include sub files for each step of the process.
+
+Data is processed in the following order:
+1) `job.yaml` file is processed [[Configuration Jobs]]
+    - This lists all the jobs and when they should be ran. Only jobs that are scheduled to run will be processed.
+1) `<<JOB_NAME>>.yaml` file is processed [[Configuration Job Profile]]
+    - This file contains the settings for the job.
+1) Charge Data
+    - Pull Raw data rom FOLIO _(internal)_
+    - Include User Data _(internal)_
+    - Include Material Data _(internal)_
+    - Run Formatters [[Configuration Reformatting]]
+    - Run Merges [[Configuration Merging Data]]
+    - Run Filters [[Configuration Filters]]
+    - Generate Summary data _(internal)_
+1) Credit Data
+    - Pull Raw data rom FOLIO _(internal)_
+    - Include User Data _(internal)_
+    - Include Material Data _(internal)_
+    - Run Formatters [[Configuration Reformatting]]
+    - Run Merges [[Configuration Merging Data]]
+    - Run Filters [[Configuration Filters]]
+    - Generate Summary data _(internal)_
+1) Run the processing actions [[Configuration Processing]]
+1) Run the export actions [[Configuration Exporting]]
+1) Run the external connections [[Configuration Connecters]]
 
 # Config Files
+
+## FOLIO
+- [[Configuration FOLIO]] This document covers basic information for FOLIO that is required to be be in place prior to running these scripts.
+
+## .env Fields
+- [[Configuration env]]
+
+## YAML Job Files
+
 The `jobs.yaml` is **required** to be in the config directory and is the main file that is used to control the system. This files is used to schedule what jobs will be ran by the system.
-- [[Jobs]]
+- [[Configuration Jobs]]
 
 Config files are called by the jobs.yaml file based on the job settings. Each config file can be configured as follows:
-- [[Config Files]]
-    - [[Filters]]
-    - [[Reformatting]]
-    - [[Merging Data]]
-    - [[Exporting]]
-    - [[Connecters]]
+- [[Configuration Job Profile]]
+    - [[Configuration Filters]]: Defines the filters that are used against the FOLIO data.
+    - [[Configuration Formatters]]: Defines how the raw data should be reformated.
+    - [[Configuration Merging Data]]: Defines hwo data should be merged, and allows for the inclusion of external data.
+    - [[Configuration Exporting]]: This section covers how to export the data that is returned from FOLIO. This is done by using the `export` section in the config file.
+    - [[Configuration Connecters]]: This section covers how to connect to the FOLIO API. This is done by using the `connecters` section in the config file.
+    - [[Configuration Processing]]: This section covers how to process the data that is returned from FOLIO. This is done by using the `processors` section in the config file.
 
-# Deploying
+## Templates
+- [[Templates]] Templates used by this system use the handlebars templating engine to process the data. This allows for the data to be formatted in a way that is useful to the end user. Some default templates have been include in the repo as an example of how they can be written.
+
+# Deployment
 - [[Deploying Docker]] This section covers how to deploy the code to a server and run it as a cron job.
+- [[Deploying Lambda]] This section covers how to deploy the code to AWS Lambda and run it as a cron job.
+- [[Deploying Local]] This section covers how to run the code locally and test it.
 
-# Data Samples
-- [[Data Sample]]
 
 # Utilities
 
+## Data Samples
+- [[Utilities Data Sample]]
+
 ## Utility Apps
 There has been a number of small utility apps written to help with config testing, setup and pre data processing. More information can be found here:
-- [[Utilities]]
+- [[Utilities App]]
 
 ## Logging
 Logging has been added to the system to help with debugging and tracking the progress of the system. information on how to use the logging system can be found here:
-- [[Logging]]
-
+- [[Utilities Logging]]
 
 # Integrations
 The following integrations are packed with this system.
@@ -44,55 +83,9 @@ The following integrations are packed with this system.
 - [[Integrations Microsoft 365]]
 - [[Integrations AirTable]]
 
-
 # Know issues:
 [[Know Limitations]]
 
 # Development
-
-## dev.py
-
-A mirror of main.py has been provided to help with development. This script will allow you to set logging options as well logging types. Script options are:
-
-- `-h` or `--help` - show help message and exit
-- `-l` or `--log-level` - set the logging level. Options include:
-    - `DEBUG` (default) - show all messages
-    - `INFO` - show info messages and above
-    - `WARNING` - show warning messages and above
-    - `ERROR` - show error messages and above
-    - `CRITICAL` - show critical messages and above
-- `-t` or `--log-type` - set the logging type. Options include:
-    - `console` (default) - log to console - can be used with `logdy` to view logs in a more readable format, or anouther log viewer.
-    - `file` - log to thr file `debug.log`.
-
-Example:
-```bash
- python dev.py -l DEBUG -t console
-```
-
-## linting
-[pylint](https://pypi.org/project/pylint/) is a tool to help with linting. It can be used to check the code for errors and style issues. This can be run using the following command:
-
-```bash
-pylint src/
-```
-
-[autopep8](https://pypi.org/project/autopep8/) is a tool to help with formatting. It can be used to format the code to conform to PEP 8 style guide. This can be run using the following command:
-
-```bash
-autopep8 --in-place --aggressive --aggressive --recursive src/
-```
-
-## Testing
-[pytest](https://pypi.org/project/pytest/) is a tool to help with testing. It can be used to run the tests and check the code for errors. This can be run using the following command:
-
-```bash
-pytest
-```
-
+ General notes to aid in development if you wish to update or extend this system.
 [[Development Notes]]
-
-## Data Validation
-[pydantic](https://pydantic-docs.helpmanual.io/) is a tool to help with data validation. It can be used to validate the data and check for errors. This can be run using the following command:
-
-```bash

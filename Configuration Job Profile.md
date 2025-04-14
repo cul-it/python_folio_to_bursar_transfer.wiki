@@ -27,6 +27,7 @@ vars:
 #    - "filters.yaml"
 #    - "exports.yaml"
 
+job_active: true
 max_fines_to_be_pulled: 100000
 charge_days_outstanding: 30
 charges_max_age: 365
@@ -102,6 +103,11 @@ filters:
     - ...
 ```
 ## Main Values
+
+### job_active
+- (**options**) `true` or `false`
+    - `true` if selected this means that the job will be ran.
+    - `false` if selected this means that the job will not be ran.
 
 ### max_fines_to_be_pulled 
 **_(optional)_**

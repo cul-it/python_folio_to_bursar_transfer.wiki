@@ -1,4 +1,4 @@
-Reformatters are defined in YAMl files located in the `config` directory have been implemented to allow for end users manipulate the data that was returned by the FOLIO system. This is done by defining a series of reformat keys for both the charge and credit data.
+Formatters are defined in YAMl files located in the `config` directory have been implemented to allow for end users manipulate the data that was returned by the FOLIO system. This is done by defining a series of reformat keys for both the charge and credit data.
 
 ```yaml {.line-numbers}
 formatters:
@@ -29,7 +29,7 @@ formatters:
         replace_with: ""
         new_field: patron.externalSystemId
 ```
-Reformatters are required to be in order, as they will be processed in the order listed.
+Formatters are required to be in order, as they will be processed in the order listed.
 If you do not wish to use a reformatter, you can just leave the `formatters` array empty.
 
 ## vars Fields
