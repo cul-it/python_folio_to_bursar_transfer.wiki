@@ -38,18 +38,11 @@ Logging has been added to the system to help with debugging and tracking the pro
 
 
 # Integrations
-
-## Slack
-The system can be integrated with Slack to send messages or attachments to a channel.
-- [[Integrations/Slack]]
-- [[Integrations/AWS]]
-- [[Integrations/Microsoft 365]]
-
-## S3
-The system can be integrated with S3 to upload files to a bucket. This can be used with the script running as a Lamdba function or as a standalone system, either local or in a docker container.
-- [[Get a S3 Token]]
-
-
+The following integrations are packed with this system.
+- [Slack](Integrations_Slack.md)
+- [Amazon web Services](Integrations_AWS.md)
+- [Microsoft 365](Integrations_Microsoft_365.md)
+- [AirTable](Integrations_AirTable.md)
 
 
 # Know issues:
