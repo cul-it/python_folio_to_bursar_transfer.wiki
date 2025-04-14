@@ -39,10 +39,10 @@ Logging has been added to the system to help with debugging and tracking the pro
 
 # Integrations
 The following integrations are packed with this system.
-- [Slack](Integrations_Slack.md)
-- [Amazon web Services](Integrations_AWS.md)
-- [Microsoft 365](Integrations_Microsoft_365.md)
-- [AirTable](Integrations_AirTable.md)
+- [[Integrations Slack]]
+- [[Integrations AWS]]
+- [[Integrations Microsoft 365]]
+- [[Integrations AirTable]]
 
 
 # Know issues:
