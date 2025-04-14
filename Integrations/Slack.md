@@ -1,3 +1,5 @@
+The system can be integrated with Slack to send messages or attachments to a channel.
+
 # Precautions
 
 Slack is an external service and it is up to you, your IT department, and other security professionals to decide what data can safely be shared on the platform. It is suggested that no sensitive data be sent to Slack or included in an attached file. 

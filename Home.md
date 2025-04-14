@@ -41,11 +41,15 @@ Logging has been added to the system to help with debugging and tracking the pro
 
 ## Slack
 The system can be integrated with Slack to send messages or attachments to a channel.
-- [[Slack Integration]]
+- [[Integrations/Slack]]
+- [[Integrations/AWS]]
+- [[Integrations/Microsoft 365]]
 
 ## S3
 The system can be integrated with S3 to upload files to a bucket. This can be used with the script running as a Lamdba function or as a standalone system, either local or in a docker container.
 - [[Get a S3 Token]]
+
+
 
 
 # Know issues:
@@ -92,6 +96,8 @@ autopep8 --in-place --aggressive --aggressive --recursive src/
 ```bash
 pytest
 ```
+
+[[Development Notes]]
 
 ## Data Validation
 [pydantic](https://pydantic-docs.helpmanual.io/) is a tool to help with data validation. It can be used to validate the data and check for errors. This can be run using the following command:

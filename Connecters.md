@@ -62,12 +62,14 @@ The `vars` section allows you to set variables that can be used in the `jobs` se
 _Example_: `AWS_1_ACCESS_KEY_ID` would be `AWS_1`
 
 ### connector_type
-- **(options)** `AIRTABLE`, `SEATABLE`, `SHAREPOINT` or `API`
+- **(options)** `AirTableConnector`, `SeaTableConnector`, `SharePointConnector` or `ApiConnector`
     - The type of connector that should be used. This will determine where the file is saved.
-    - `AIRTABLE` will save the file to an Airtable base. 
-    - `SEATABLE` will save the file to a SeaTable base. 
-    - `SHAREPOINT` will save the file to a SharePoint site. 
-    - `API` will save the file to a local directory. 
+    - `AirTableConnector` will save the file to an Airtable base. 
+    - `SeaTableConnector` will save the file to a SeaTable base. 
+    - `SharePointConnector` will save the file to a SharePoint site. 
+    - `ApiConnector` will save the file to a local directory. 
+
+_NOTE: Connectors are dynamically loaded at runtime based on thier name. Please see [[Development Notes]] for more information on how to add new connectors._
 
 ### mapping_type
 - **(options)** `INLINE` or `TEMPLATE`
@@ -272,3 +274,5 @@ The above example will result in the following json being created:
   }
 }
 ```
+
+
