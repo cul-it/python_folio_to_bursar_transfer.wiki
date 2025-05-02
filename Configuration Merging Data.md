@@ -46,9 +46,10 @@ The `vars` section allows you to set variables that can be used in the `jobs` se
 ## Fields
 
 ### merge_type 
-- (**options**) `FIELD` or `FILE`
-    - FIELD - this will combine two fields values into a single field separated by the given deliminator. 
-    - FILE - This will use the defined field to match against the key in a separate JSON file and write that 'value" field contents of that file to the billing array..
+- (**options**) `FIELD`, `FILE` or `API`
+    - `FIELD` - this will combine two fields values into a single field separated by the given deliminator. 
+    - `FILE` - This will use the defined field to match against the key in a separate JSON file and write that 'value" field contents of that file to the billing array..
+    - `API` - this will use the defined field to match against the key in a separate API and write that 'value" field contents of that file to the billing array.
 - What type of merge should be done. 
 
 ### load 
@@ -63,6 +64,7 @@ The `vars` section allows you to set variables that can be used in the `jobs` se
 
 ### new_field 
 - The field name where the changes are to be saved to. This can be the same value as the `filter_field`.
+- for `API` this is the field name where the resulting api call data will be saved to.
 
 ### field_1 
 -  First field when combining two current data fields
@@ -78,6 +80,29 @@ The `vars` section allows you to set variables that can be used in the `jobs` se
     - NONE - No transformation is applied to the field
     - COUNT - The number of characters in the field is counted. This is useful for checking the length of a field.
 
+### api_call
+- The API call to be made. This is used when the `merge_type` is set to `API`. The API call must return a JSON object with the key being the value of the `filter_field` and the value being the value to be written to the `new_field`.
+- The API call must be a valid URL and must return a JSON object. The API call must be in the format of `http://<host>:<port>/<path>`.
+
+_Note: The API does not provide for any headers or cookie parameters to be passed. This means that the API call must be public and not require any authentication.
+Calls to FOLIO will use the provided auth parameters already provided_
+
+#### Parameters
+- {{FOLIO}} - This will be replaced with the FOLIO host and port. This is used to make the API call to the FOLIO system.
+- {{ID}} - This will be replaced with the value of the `filter_field`.
+
+### api_action
+- The API action to be performed. This is used when the `merge_type` is set to `API`. The API action must be a valid action that can be performed on the API call.
+-(**options**) `INDIVIDUAL`, `FLATTEN`, `BATCH`
+    - `INDIVIDUAL` - The API call will be made for each record in the data set. This is the default action.
+    - `FLATTEN` - The API call will be made for each record in the data set and the results will be flattened into a single JSON object. This is useful when the API call returns a large amount of data and you want to reduce the size of the returned data.
+    - `BATCH` - The API call will be made for each record in the data set and the results will be batched into a single JSON object. This is useful when the API call returns a large amount of data and you want to reduce the size of the returned data.
+
+### api_root
+- (**options**) `false` or \<\<NAME\>\> of the root key in the returned JSON object.
+    - `false` will not use a root key
+    - \<\<NAME\>\> will use the root key in the returned JSON object. This is used to extract the data from the returned JSON object.
+    
 ## Practical examples
 
 ### Combine two fields into a single field
