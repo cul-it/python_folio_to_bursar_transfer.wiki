@@ -8,14 +8,12 @@ vars:
   trans_active: true
 
 export:
-    - file_name: "charges_{date}.csv"
-        file_append_date: true
-        date_format: "%Y%m%d"
+    - file_name: "charges_{{format_date 'NOW' '%Y%m%d'}}.csv"
         template_name: "charges"
         template_data: "CHARGE_DATA"
         export_type: "AwsBucketExporter"
         export_to: ""
-        env_key: "AWS_1"
+        connection_name: "AWS_1"
         comment: "this is used slack"
         attachment: false
 ```
@@ -31,17 +29,10 @@ The `vars` section allows you to set variables that can be used in the `jobs` se
 ## Fields
 
 ### file_name
-- the name that the file should be saved as. This can contain the following variables:
-    - {date} - The current date in the format defined by the `date_format` field
-
-### file_append_date
-- (**options**) `true` or `false`
-    - if you wish to use the {date} variable in the file name, this field must be set to `true`.
-
-### date_format
-- The format that the date should be saved as. This is a python date format string.
-    - For example `%Y%m%d` will save the date as `20220222`
-    - For more information on the date format string see the [python documentation](https://docs.python.org/3/library/datetime.html#strftime-and-strptime-format-codes)
+- The name that the file should be saved as. This can include the handlebars function `{{format_date 'now' '%y%m%d'}}` to include the current date in the file name.
+    - The date can be entered as follows: `{{format_date 'NOW' '%Y%m%d'}}`.
+    - Example: `charges_{{format_date 'NOW' '%Y%m%d'}}.csv` will result in a file name of `charges_20220222.csv`.
+- The file name should include the file extension.
 
 ### template_name
 - The name of the template that should be used to process the data. This should match the name of the template in the `templates` directory.
@@ -67,8 +58,10 @@ The `vars` section allows you to set variables that can be used in the `jobs` se
     - `EmailMicrosoftExporter` will send an email with the option to add attachments using Microsoft 365.
     - `EmailSmtpExporter` will send an email with the option to add attachments using SMTP protocol.
     - `SlackExporter` will send an message with the option to add attachments using Slack.
+    - `BoxExporter` will save the file to a Box account.
+    - `OneDriveExporter` will save the file to a OneDrive account.
 
-_ All types except for `LocalExporter` will require the `env_key` field to be set to the environment variable that contains the connection string for the export type._
+_ All types except for `LocalExporter` will require the `connection_name` field to be set to the environment variable that contains the connection string for the export type._
 
 ### export_to
 - The location that the file should be saved to. This will depend on the `export_type` that is used.
@@ -76,8 +69,10 @@ _ All types except for `LocalExporter` will require the `env_key` field to be se
     - `SfptExporter` - Not used
     - `LocalExporter` - The local directory that the file should be saved to. This is relative to the server base directory.
     - `EmailMicrosoftExporter` or `EmailSmtpExporter` - The email address that the email should be sent to. This will be used as the `to` field in the email.
+    - `SlackExporter` - Not used
+    - `BoxExporter` or `OneDriveExporter` - The folder name that the file should be saved to. This is relative to the root of the Box or OneDrive account.
 
-### env_key
+### connection_name
 - This is the start of the environment variable that contains the connection string for the export type.
 _Example_: `AWS_1_ACCESS_KEY_ID` would be `AWS_1`
 
@@ -101,14 +96,12 @@ more information can be found in the [templates](Templates.md) documentation.
 
 ```yaml {.line-numbers}
 export:
-    -   file_name: "charges_{date}.csv"
-        file_append_date: true
-        date_format: "%Y%m%d"
+    -   file_name: "charges_{{format_date 'NOW' '%Y%m%d'}}.csv"
         template_name: "charges"
         template_data: "CHARGE_DATA"
         export_type: "AwsBucketExporter"
         export_to: ""
-        env_key: "AWS_1"
+        connection_name: "AWS_1"
         attachment: false
 ```
 This will result in a file being saved as `charges_20220222.csv` with the data being processed by the `charges` template and only the charge data being processed.
@@ -117,52 +110,44 @@ This will result in a file being saved as `charges_20220222.csv` with the data b
 
 ```yaml {.line-numbers}
 export:
-    -   file_name: "Report summary {date}"
-        file_append_date: true
-        date_format: "%Y%m%d"
+    -   file_name: "Report summary {{format_date 'NOW' '%Y%m%d'}}"
         template_name: "email_body"
         template_data: "CHARGE_DATA"
         export_type: "EmailMicrosoftExporter"
         export_to: "james@institution.com"
-        env_key: "MICROSOFT_1"
+        connection_name: "MICROSOFT_1"
         attachment: 
-            -  file_name: "charges_{date}.csv"
-                file_append_date: true
-                date_format: "%Y%m%d"
+            -  file_name: "charges_{{format_date 'NOW' '%Y%m%d'}}.csv"
                 template_name: "charges"
                 template_data: "CHARGE_DATA"
 ```
 In this example a few things are happening:
-- The `file_name` field, `Report summary {date}`, is used to generate the email subject line.
+- The `file_name` field, `Report summary {{format_date 'now' '%y%m%d'}}`, is used to generate the email subject line.
 - The `template_name` field, `email_body`, is used to generate the body of the email.
 - The `export_to` field, `james@institution.com`, is the address that the email will be sent to. 
 
 - The `attachment` field is used to generate attach the file that is generated by the `charges` template. This will be saved as `charges_20220222.csv` and attached to the email.
 
-_Note: When defining attachments the export_type, export_to and env_key fields are not used._
+_Note: When defining attachments the export_type, export_to and connection_name fields are not used._
 
 ### Export a file and send it in a Slack message
 
 ```yaml {.line-numbers}
 export:
-    -   file_name: "Report summary {date}"
-        file_append_date: true
-        date_format: "%Y%m%d"
+    -   file_name: "Report summary {{format_date 'NOW' '%Y%m%d'}}"
         template_name: "email_body"
         template_data: "CHARGE_DATA"
         export_type: "SlackExporter"
         export_to: ""
-        env_key: "SLACK_1"
+        connection_name: "SLACK_1"
         attachment: 
-            -  file_name: "charges_{date}.csv"
-                file_append_date: true
-                date_format: "%Y%m%d"
+            -  file_name: "charges_{{format_date 'NOW' '%Y%m%d'}}.csv"
                 template_name: "charges"
                 template_data: "CHARGE_DATA"
                 comment: "this is my comment for slack"
 ```
 In this example a few things are happening:
-- The `file_name` field, `Report summary {date}`, is used to generate the slack message subject line.
+- The `file_name` field, `Report summary {{format_date 'now' '%y%m%d'}}`, is used to generate the slack message subject line.
 - The `template_name` field, `email_body`, is used to generate the body of the slack message.
 
 - The `attachment` field is used to generate attach the file that is generated by the `charges` template. This will be saved as `charges_20220222.csv` and will be sent to Slack as an attachment.

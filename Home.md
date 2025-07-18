@@ -28,7 +28,7 @@ Data is processed in the following order:
     - Run Merges [[Configuration Merging Data]]
     - Run Filters [[Configuration Filters]]
     - Generate Summary data _(internal)_
-1) Run the processing actions [[Configuration Processing]]
+1) Run the processing actions [[Configuration Actions]]
 1) Run the export actions [[Configuration Exporting]]
 1) Run the external connections [[Configuration Connecters]]
 
@@ -52,7 +52,7 @@ Config files are called by the jobs.yaml file based on the job settings. Each co
     - [[Configuration Merging Data]]: Defines hwo data should be merged, and allows for the inclusion of external data.
     - [[Configuration Exporting]]: This section covers how to export the data that is returned from FOLIO. This is done by using the `export` section in the config file.
     - [[Configuration Connecters]]: This section covers how to connect to the FOLIO API. This is done by using the `connecters` section in the config file.
-    - [[Configuration Processing]]: This section covers how to process the data that is returned from FOLIO. This is done by using the `processors` section in the config file.
+    - [[Configuration Actions]]: This section covers how to process the data that is returned from FOLIO. This is done by using the `processors` section in the config file.
 
 ## Templates
 - [[Templates]] Templates used by this system use the handlebars templating engine to process the data. This allows for the data to be formatted in a way that is useful to the end user. Some default templates have been include in the repo as an example of how they can be written.

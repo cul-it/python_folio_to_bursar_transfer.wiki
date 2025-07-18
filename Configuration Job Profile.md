@@ -54,7 +54,7 @@ formatters:
   credit_formatters:
     - ...
 
-processors: 
+actions: 
   - ...
 
 export:

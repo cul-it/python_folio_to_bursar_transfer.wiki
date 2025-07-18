@@ -10,7 +10,7 @@ vars:
 
 connectors:
   - name: "Airtable"
-    env_key: "AIR_TABLE_1"
+    connection_name: "AIR_TABLE_1"
     connector_type: "AIRTABLE"
     mapping_type: "INLINE"
     connector_action: "CREATE"
@@ -57,7 +57,7 @@ The `vars` section allows you to set variables that can be used in the `jobs` se
 ### name
 - The name of the connector. This will be used in logging and debugging. This should be unique for each connector.
 
-### env_key
+### connection_name
 - This is the start of the environment variable that contains the connection string for the export type.
 _Example_: `AWS_1_ACCESS_KEY_ID` would be `AWS_1`
 
@@ -68,8 +68,10 @@ _Example_: `AWS_1_ACCESS_KEY_ID` would be `AWS_1`
     - `SeaTableConnector` will save the file to a SeaTable base. 
     - `SharePointConnector` will save the file to a SharePoint site. 
     - `ApiConnector` will save the file to a local directory. 
+    - `DbMySqlConnector` will save the file to a MySQL database.
+    - `DbPostgresConnector` will save the file to a Postgres database.
 
-_NOTE: Connectors are dynamically loaded at runtime based on thier name. Please see [[Development Notes]] for more information on how to add new connectors._
+_NOTE: Connectors are dynamically loaded at runtime based on their name. Please see [[Development Notes]] for more information on how to add new connectors._
 
 ### mapping_type
 - **(options)** `INLINE` or `TEMPLATE`
@@ -143,7 +145,7 @@ This example uses the inline method to define the rows to be inserted.
 ```yaml {.line-numbers}
 connectors:
   - name: "Airtable"
-    env_key: "AIR_TABLE_2"
+    connection_name: "AIR_TABLE_2"
     connector_type: "AIRTABLE"
     mapping_type: "INLINE"
     connector_action: "CREATE"
@@ -212,7 +214,7 @@ This example uses the inline method to define the rows to be updated.
 
 ```yaml {.line-numbers}
   - name: "Airtable"
-    env_key: "AIR_TABLE_2"
+    connection_name: "AIR_TABLE_2"
     connector_type: "AIRTABLE"
     mapping_type: "INLINE"
     connector_action: "UPDATE"
@@ -251,7 +253,7 @@ This example uses the inline method to define the rows to be deleted.
 
 ```yaml {.line-numbers}
   - name: "Airtable"
-    env_key: "AIR_TABLE_2"
+    connection_name: "AIR_TABLE_2"
     connector_type: "AIRTABLE"
     mapping_type: "INLINE"
     connector_action: "DELETE"

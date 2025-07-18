@@ -3,7 +3,7 @@
 This is a small utility application can be ran using:
 
 ```bash
-python ./utilities
+python ./utilities.py
 ```
 
 There has a built in menu that allows you to access all the options below. There are scripts that will build JSON files that can be modified used in the main system as filter criteria. There are also a few scripts used to generate settings or token files that are used by the system.
